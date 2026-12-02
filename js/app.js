@@ -1,3 +1,13 @@
+/* Standalone Runtime Shim (evcil-rehber) — zero-backend, zero-login, localStorage-only via VibeRuntime */
+window.__VIBE_STANDALONE__ = true;
+window.__VIBE_APP_ID__ = "evcil-rehber";
+if (typeof window.isLoggedIn !== 'function') window.isLoggedIn = function () { return false; };
+if (typeof window.getCurrentUser !== 'function') window.getCurrentUser = function () { return null; };
+if (typeof window.syncAppUserData !== 'function') window.syncAppUserData = async function () { return null; };
+if (typeof window.saveAppUserData !== 'function') window.saveAppUserData = async function (aid, k, v) {
+  return window.VibeRuntime ? window.VibeRuntime.storage.set(aid, k, v) : false;
+};
+
 let allBreeds = [];
 let filteredBreeds = [];
 let currentPetPage = 1;
@@ -5,10 +15,11 @@ const PETS_PER_PAGE = 24;
 
 async function loadBreeds() {
   try {
-    const res = await fetch('data/breeds.json');
-    if (!res.ok) throw new Error('Irk veritabanı yüklenemedi');
-    allBreeds = await res.json();
+    const res = await fetch('/api/pets/breeds');
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error);
 
+    allBreeds = data.breeds || [];
     document.getElementById('pets-loading').classList.add('hidden');
     document.getElementById('pets-grid').classList.remove('hidden');
 
@@ -58,7 +69,7 @@ function renderGrid() {
   if (!pager && grid) {
     pager = document.createElement('div');
     pager.id = 'pets-pagination';
-    pager.className = 'mt-6 mb-16 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-mistral-hairline shadow-2xs';
+    pager.className = 'mb-16 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-mistral-hairline shadow-2xs';
     grid.insertAdjacentElement('afterend', pager);
   }
 
