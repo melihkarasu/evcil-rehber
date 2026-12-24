@@ -3,6 +3,7 @@
 TheCatAPI & Dog CEO ile 150+ kedi ve köpek ırkı, mizaç analizi, yaşam süresi ve çocuk dostluğu rehberi.
 
 ## ✨ Özellikler
+- **Canlı Demo:** https://melihkarasu.github.io/evcil-rehber/
 - Tamamen istemci taraflı, sunucusuz çalışma.
 - LocalStorage ile veri saklama.
 - Mistral AI tasarım diliyle optimize edilmiş arayüz.
@@ -17,7 +18,7 @@ TheCatAPI & Dog CEO ile 150+ kedi ve köpek ırkı, mizaç analizi, yaşam süre
 - **Styling:** Tailwind CSS
 - **Design System:** Mistral AI Design System
 - **Storage:** Browser LocalStorage API
-- **API Source:** Pet Guide API
+- **API Source:** Yerel breeds.json (TheCatAPI & Dog CEO derlemesi) + gömülü yedek katalog
 
 ## 🏆 Krediler & Açık Kaynak Teşekkürleri
 - **[OpenClaw](https://github.com/openclaw/openclaw):** Proje mimarisi ve otonom deployment.
@@ -25,7 +26,7 @@ TheCatAPI & Dog CEO ile 150+ kedi ve köpek ırkı, mizaç analizi, yaşam süre
 - **[VoltAgent / awesome-design-md](https://github.com/VoltAgent/awesome-design-md):** Mistral AI Tasarım Sistemi.
 
 ## 📜 Lisans
-MIT Lisansı altında açık kaynak olarak paylaşılmıştır.
+[MIT Lisansı](LICENSE) altında açık kaynak olarak paylaşılmıştır.
 
 ---
 Daha fazla açık kaynak mikro uygulama için [GitHub profilimi](https://github.com/melihkarasu) ziyaret edebilirsiniz.
@@ -36,7 +37,3 @@ Daha fazla açık kaynak mikro uygulama için [GitHub profilimi](https://github.
 ## 🧩 Proje Hakkında
 
 Bu uygulama, [VibeCodedApps](https://github.com/melihkarasu/VibeCodedApps) mikro uygulama koleksiyonunun bir parçası olarak üretilmiş açık kaynak standalone sürümdür.
-
-## Lisans
-
-Bu proje [MIT Lisansı](LICENSE) altında açık kaynak olarak paylaşılmıştır.
